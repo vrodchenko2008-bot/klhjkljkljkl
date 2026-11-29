@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas Advent Calendar ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #fff3ed;
+    --pink: #ffd8d5;
+    --coral: #ed6b5b;
+    --dark: #49332f;
+    --gold: #f5bd4f;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff6f1;
+    color: var(--dark);
+    font-family: "Comfortaa", sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 30px;
+}
+
+/* ЗАГОЛОВОК */
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.subtitle {
+    color: #ce918b;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(35px, 5vw, 58px);
+    color: #bd6966;
+    font-weight: 600;
+}
+
+.header h1 span {
+    color: #e58b91;
+}
+
+.description {
+    margin-top: 12px;
+    color: #a9857e;
+    font-size: 14px;
+}
+
+/* ПРОГРЕСС */
+
+.progress-container {
+    width: 280px;
+    max-width: 100%;
+    margin: 30px auto 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #a9857e;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    height: 7px;
+    background: #f3ddd6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #edaaa0, #e87979);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* КАЛЕНДАРЬ */
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+/* ЯЧЕЙКИ */
+
+.door {
+    position: relative;
+    aspect-ratio: 1 / 1;
+
+    border: 1px solid rgba(200, 145, 130, 0.15);
+    border-radius: 3px;
+
+    background: var(--tile-color, #fff0e9);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 0 rgba(198, 139, 127, 0.12),
+        0 8px 18px rgba(153, 98, 86, 0.07);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.door:nth-child(even) {
+    --tile-color: #ffd9d6;
+}
+
+.door:hover {
+    transform: translateY(-6px) rotate(-1deg);
+
+    box-shadow:
+        0 7px 0 rgba(198, 139, 127, 0.12),
+        0 15px 25px rgba(153, 98, 86, 0.13);
+}
+
+.door:active {
+    transform: scale(0.96);
+}
+
+/* НОМЕР ДНЯ */
+
+.door-number {
+    position: absolute;
+    top: 9%;
+    left: 9%;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+    background: #ffd0cc;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #49332f;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+
+    z-index: 2;
+}
+
+.door:nth-child(3n) .door-number {
+    left: auto;
+    right: 9%;
+}
+
+.door:nth-child(5n) .door-number {
+    top: auto;
+    bottom: 9%;
+}
+
+/* РИСУНКИ */
+
+.door-art {
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: 1;
+
+    filter: drop-shadow(0 5px 2px rgba(80, 50, 40, 0.12));
+
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.door:hover .door-art {
+    transform: scale(1.13) rotate(5deg);
+}
+
+/* ЗВЁЗДОЧКИ */
+
+.sparkle {
+    position: absolute;
+    color: var(--gold);
+    font-size: 27px;
+    pointer-events: none;
+}
+
+.sparkle-one {
+    top: 13%;
+    right: 13%;
+}
+
+.sparkle-two {
+    bottom: 12%;
+    left: 12%;
+    color: white;
+    font-size: 32px;
+}
+
+/* ОТКРЫТЫЕ ЯЧЕЙКИ */
+
+.door.opened {
+    filter: saturate(0.8);
+}
+
+.door.opened::after {
+    content: "♡";
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+    color: #d77e7c;
+    font-size: 22px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #b38c83;
+    font-size: 12px;
+}
+
+footer span {
+    color: #e58b91;
+}
+
+/* МОДАЛЬНОЕ ОКНО */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(67, 45, 42, 0.4);
+    backdrop-filter: blur(7px);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 45px 30px 35px;
+
+    background: linear-gradient(145deg, #fffaf5, #ffe9e5);
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 70px rgba(60, 35, 30, 0.2);
+
+    animation: modalAppear 0.4s ease;
+}
+
+.modal-content::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px dashed #e9b9ae;
+    border-radius: 17px;
+    pointer-events: none;
+}
+
+/* КНОПКА ЗАКРЫТИЯ */
+
+.close-button {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f8d8d1;
+    color: #9e625c;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.close-button:hover {
+    transform: rotate(90deg);
+    background: #f2c5bd;
+}
+
+/* СОДЕРЖИМОЕ ОКНА */
+
+.modal-day {
+    color: #c27a73;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.modal-image {
+    font-size: 65px;
+    margin: 20px 0;
+    animation: bounce 1.5s infinite ease-in-out;
+}
+
+.modal-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    color: #b85f5d;
+    margin-bottom: 15px;
+}
+
+.modal-message {
+    color: #785d57;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.modal-signature {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #cf8580;
+}
+
+/* АНИМАЦИИ */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes snowFall {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(110vh); }
+}
+
+.heart-particle {
+    position: fixed;
+    z-index: 200;
+    pointer-events: none;
+    animation: heartFloat 1.3s ease-out forwards;
+}
+
+@keyframes heartFloat {
+    to {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* СНЕГ */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 5;
+    animation: snowFall linear forwards;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .header {
+        margin-bottom: 25px;
+    }
+
+    .calendar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .door-art {
+        font-size: clamp(35px, 10vw, 65px);
+    }
+
+    .door-number {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
+    }
+
+    .sparkle {
+        font-size: 17px;
+    }
+
+    .sparkle-two {
+        font-size: 20px;
+    }
+
+    .modal-content {
+        padding: 40px 22px 30px;
+    }
+
+    .modal-content h2 {
+        font-size: 27px;
+    }
+
+    .modal-message {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .container {
+        padding: 25px 10px;
+    }
+
+    .calendar {
+        gap: 7px;
+    }
+
+    .door-number {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    }
+
+    .door-art {
+        font-size: 36px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="snow-container" id="snow"></div>
+
+<main class="container">
+
+    <header class="header">
+
+        <p class="subtitle">A LITTLE CHRISTMAS MAGIC</p>
+
+        <h1>Advent Calendar <span>♡</span></h1>
+
+        <p class="description">
+            25 маленьких сюрпризов для тебя
+        </p>
+
+        <div class="progress-container">
+
+            <div class="progress-info">
+                <span>Открыто подарков</span>
+                <span id="progress-text">0 / 25</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <section class="calendar" id="calendar">
+    </section>
+
+    <footer>
+        Сделано с любовью <span>♥</span>
+    </footer>
+
+</main>
+
+
+<!-- ОКНО С ПОСЛАНИЕМ -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <button class="close-button" id="close-button">
+            ×
+        </button>
+
+        <p class="modal-day" id="modal-day">
+            DAY 1
+        </p>
+
+        <div class="modal-image" id="modal-image">
+            🎁
+        </div>
+
+        <h2 id="modal-title">
+            Для тебя ♡
+        </h2>
+
+        <p class="modal-message" id="modal-message">
+            Здесь будет твоё маленькое послание.
+        </p>
+
+        <div class="modal-signature">
+            С теплом и любовью ♡
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ==================================
+// ПОСЛАНИЯ
+// ==================================
+
+const messages = [
+
+    "Ты делаешь этот мир чуточку добрее просто тем, что ты в нём есть.",
+
+    "Пусть сегодня у тебя будет столько улыбок, сколько снежинок зимой.",
+
+    "Если бы уют можно было обнять, он был бы похож на тебя.",
+
+    "Не забывай: ты замечательный человек, даже в те дни, когда сам этого не чувствуешь.",
+
+    "Отправляю тебе невидимое объятие. Оно действует в любое время и на любом расстоянии.",
+
+    "Желаю тебе сегодня маленького чуда. Иногда именно из них складывается счастье.",
+
+    "У тебя есть особенный талант — делать обычные моменты важными.",
+
+    "Пусть всё тревожное ненадолго отступит, а на душе станет спокойно и тепло.",
+
+    "Ты заслуживаешь заботы, нежности и самых добрых слов. Не забывай об этом.",
+
+    "Маленькое напоминание: кому-то очень повезло, что однажды ты появился в его жизни.",
+
+    "Пусть этот день будет мягким, как любимый свитер, и сладким, как какао.",
+
+    "Даже самая долгая зима заканчивается. Впереди обязательно будет много светлого.",
+
+    "Если сегодня никто не сказал тебе что-то хорошее — знай, ты правда чудесный человек.",
+
+    "Желаю тебе найти сегодня повод остановиться, выдохнуть и просто порадоваться моменту.",
+
+    "Ты не обязан быть идеальным. Ты уже достоин любви таким, какой ты есть.",
+
+    "Пусть рядом всегда будут люди, с которыми можно быть собой.",
+
+    "Я бы подарил тебе целую коробку звёзд, но пока отправляю одну маленькую. ✨",
+
+    "Спасибо за твою улыбку, за твой характер и за все маленькие детали, из которых складываешься ты.",
+
+    "Пусть мечты не пугаются расстояний, а смело находят дорогу к тебе.",
+
+    "Сегодня обязательно найди минутку для себя. Ты тоже заслуживаешь внимания и заботы.",
+
+    "Ты — одна из тех причин, почему хочется верить в маленькую рождественскую магию.",
+
+    "Пусть в твоём сердце всегда будет место для надежды, тепла и чего-то прекрасного.",
+
+    "Даже если день выдался непростым, помни: ты справляешься лучше, чем тебе кажется.",
+
+    "Я желаю тебе не только счастливых праздников, но и множества счастливых обычных дней.",
+
+    "Самый главный подарок — это ты. И я очень рад, что ты есть. С Рождеством! ♡"
+
+];
+
+
+// ==================================
+// РИСУНКИ
+// ==================================
+
+const decorations = [
+
+    "🥁",
+    "🧦",
+    "🎁",
+    "⛄",
+    "🍪",
+    "📮",
+    "🍪",
+    "🔔",
+    "☕",
+    "🌿",
+    "🧥",
+    "🍫",
+    "💌",
+    "🎁",
+    "⛸️",
+    "🧤",
+    "💡",
+    "🍮",
+    "🎄",
+    "🧸",
+    "🎀",
+    "🦌",
+    "🎄",
+    "🔮",
+    "🎅"
+
+];
+
+
+// ==================================
+// РАСПОЛОЖЕНИЕ ЯЧЕЕК
+// ==================================
+
+const calendarLayout = [
+
+    1, 4, 19, 8, 12,
+    9, 5, 15, 7, 20,
+    17, 2, 23, 11, 21,
+    6, 3, 22, 10, 18,
+    24, 13, 16, 25, 14
+
+];
+
+
+// ==================================
+// HTML ЭЛЕМЕНТЫ
+// ==================================
+
+const calendar = document.getElementById("calendar");
+
+const modal = document.getElementById("modal");
+
+const closeButton = document.getElementById("close-button");
+
+const modalDay = document.getElementById("modal-day");
+
+const modalImage = document.getElementById("modal-image");
+
+const modalTitle = document.getElementById("modal-title");
+
+const modalMessage = document.getElementById("modal-message");
+
+const progressText = document.getElementById("progress-text");
+
+const progressFill = document.getElementById("progress-fill");
+
+
+// ==================================
+// ОТКРЫТЫЕ ЯЧЕЙКИ
+// ==================================
+
+const openedDays = new Set();
+
+
+// ==================================
+// СОЗДАНИЕ КАЛЕНДАРЯ
+// ==================================
+
+function createCalendar() {
+
+    calendarLayout.forEach((day) => {
+
+        const door = document.createElement("button");
+
+        door.classList.add("door");
+
+        door.type = "button";
+
+        door.setAttribute(
+            "aria-label",
+            `Открыть день ${day}`
+        );
+
+        door.innerHTML = `
+
+            <span class="door-number">
+                ${day}
+            </span>
+
+            <span class="sparkle sparkle-one">
+                ✦
+            </span>
+
+            <span class="sparkle sparkle-two">
+                ✧
+            </span>
+
+            <span class="door-art">
+                ${decorations[day - 1]}
+            </span>
+
+        `;
+
+        door.addEventListener("click", () => {
+            openDoor(day, door);
+        });
+
+        calendar.appendChild(door);
+
+    });
+
+}
+
+
+// ==================================
+// ОТКРЫТИЕ ЯЧЕЙКИ
+// ==================================
+
+function openDoor(day, door) {
+
+    openedDays.add(day);
+
+    door.classList.add("opened");
+
+    modalDay.textContent =
+        `МАЛЕНЬКИЙ СЮРПРИЗ · ДЕНЬ ${day}`;
+
+    modalImage.textContent =
+        decorations[day - 1];
+
+    modalTitle.textContent =
+        day === 25 ? "С Рождеством!" : "Для тебя ♡";
+
+    modalMessage.textContent =
+        messages[day - 1];
+
+    modal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+    updateProgress();
+
+    createHearts();
+
+    closeButton.focus();
+
+}
+
+
+// ==================================
+// ЗАКРЫТИЕ ОКНА
+// ==================================
+
+function closeModal() {
+
+    modal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+closeButton.addEventListener("click", closeModal);
+
+
+modal.addEventListener("click", (event) => {
+
+    if (event.target === modal) {
+        closeModal();
+    }
+
+});
+
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+
+// ==================================
+// СЧЁТЧИК
+// ==================================
+
+function updateProgress() {
+
+    const openedCount = openedDays.size;
+
+    progressText.textContent =
+        `${openedCount} / 25`;
+
+    const percentage =
+        (openedCount / 25) * 100;
+
+    progressFill.style.width =
+        `${percentage}%`;
+
+}
+
+
+// ==================================
+// СЕРДЕЧКИ
+// ==================================
+
+function createHearts() {
+
+    const symbols = ["♡", "♥", "✦", "✧"];
+
+    for (let i = 0; i < 7; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.classList.add("heart-particle");
+
+        heart.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left =
+            `${40 + Math.random() * 20}%`;
+
+        heart.style.top =
+            `${45 + Math.random() * 15}%`;
+
+        heart.style.fontSize =
+            `${16 + Math.random() * 15}px`;
+
+        heart.style.color = "#e58b91";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1400);
+
+    }
+
+}
+
+
+// ==================================
+// РОЖДЕСТВЕНСКИЙ СНЕГ
+// ==================================
+
+function createSnowflake() {
+
+    const snow = document.getElementById("snow");
+
+    const snowflake = document.createElement("div");
+
+    snowflake.classList.add("snowflake");
+
+    snowflake.textContent = "❄";
+
+    snowflake.style.left =
+        `${Math.random() * 100}vw`;
+
+    snowflake.style.fontSize =
+        `${10 + Math.random() * 13}px`;
+
+    snowflake.style.animationDuration =
+        `${5 + Math.random() * 7}s`;
+
+    snow.appendChild(snowflake);
+
+    setTimeout(() => {
+        snowflake.remove();
+    }, 12000);
+
+}
+
+
+// Создаём снег
+
+setInterval(createSnowflake, 450);
+
+
+// ==================================
+// ЗАПУСК
+// ==================================
+
+createCalendar();
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
